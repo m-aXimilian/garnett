@@ -11,9 +11,11 @@
 #+exclude_tags: noexport
 #+creator: Emacs 30.1 (Org mode 9.7.11)
 
-* Key Features
+* Synopsis
 
-- Purely org-mode based :: Uses parts of org-mode's extensive publishing engine.
+This is (yet another) wrapper around org-mode's powerful publishing engine. The name /garnett/ is meant as a tribute to [[https://en.wikipedia.org/wiki/Constance_Garnett][Constance Garnett]], a famous translator of Russian literature.
+
+- Mostly org-mode based :: Uses parts of org-mode's extensive publishing engine.
 - Image Management :: Handles image resizing and organization. Supports metadata stored in separate org-mode files for image details such as titles, captions, and tags.
 - Customizable Layouts :: Allows you to define custom HTML preambles and postambles to control the overall site structure.
 - Extensible :: Uses a modular design, making it relatively easy to add new features and customize existing ones.
@@ -81,7 +83,7 @@
 #+end_src
 
 
-* Example org-mode Content (blog.org)
+* Example org-mode Content
 
 #+begin_example
   ,#+title: Blog
@@ -104,7 +106,7 @@
   This is the content of my second blog post.
 #+end_example
 
-* Example org-mode Content (photography.org)
+* Example org-mode Content
 
 #+begin_example
   ,#+title: Photography
