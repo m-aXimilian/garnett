@@ -1,0 +1,41 @@
+* a3bf943612ebb990e24b47ca632df46410c05a54
+** location
+images/street-0012.jpg
+** name
+Name 1
+** rank
+2019-10-22
+** title
+A title
+** caption
+Wow caption
+** description
+a lengthy description
+** tags
+:people:street:milano:
+* eb64a894bdb1cea98875b1678f7b0c5b34213f76
+** location
+images/scene-0001.jpg
+** name
+Cool Name 2
+** rank
+2021-08-30
+** title
+Image Title 2
+** caption
+Here we only set a capiton
+** tags
+:people:vacation:sea:
+* 66a36830833614ee2ad60210484ade2e1df161fb
+** location
+images/acn-3.jpg
+** name
+Name 3
+** rank
+2019-06-30
+** title
+Title 3
+** caption
+Again, no description
+** tags
+:italy:street:ancona:people:
