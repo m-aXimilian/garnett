@@ -29,7 +29,7 @@
          (featurep 'garnett))
   (signal 'missing-test-dependency '("One or more test features are missing.")))
 
-(defcustom garnett-test/image-db-filename "image-metadata.org"
+(defcustom garnett-test/image-db-filename "test/test-image-metadata.org"
   "The org-file used for parsing the image metadata from.")
 
 (defcustom garnett-test/source-root-directory (file-truename "..")
@@ -67,7 +67,7 @@
 (ert-deftest garnett-test/file-hash-indepent-of-filename ()
   "Irrespective of the filename, the content based hash should give the same hash value when the contents were not changed."
   (let* ((orig-file (garnett-with-file-from-project-root
-                                      (garnett-get-path-relative-file garnett-static-dir garnett-test/known-good-image-file-name)))
+                                      (garnett-get-path-relative-file "test" garnett-test/known-good-image-file-name)))
          (tmp-file (file-name-concat
                     (file-truename (file-name-directory orig-file))
                     "tmp.jpg"))
@@ -85,8 +85,9 @@
 
 (ert-deftest garnett-test/with-file-exists ()
   "`garnett-with-file-exists' throws an error when the file does not exist"
-  (should-error (garnett-with-file-exists garnett-test/known-good-image-file-name t))
-  (should (garnett-with-file-exists (garnett-with-file-from-project-root (garnett-get-path-relative-file garnett-static-dir garnett-test/known-good-image-file-name)) t)))
+  (should-error (garnett-with-file-exists (file-name-concat "some-nonesense" garnett-test/known-good-image-file-name) t))
+  (should (garnett-with-file-exists (garnett-with-file-from-project-root
+                                     (garnett-get-path-relative-file "test" garnett-test/known-good-image-file-name)) t)))
 
 (ert-deftest garnett-test/get-tag-list-correct-output ()
   "Tag extraction works as expected."
