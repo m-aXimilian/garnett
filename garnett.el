@@ -444,14 +444,12 @@ includes scripts for lightbox functionality and tag filtering."
                (img ((id . "lightbox-img")
                      (src . "")
                      (alt . "lightbox image")))
-               ;; (div ((id . "thumbnail-container"))
-               ;;      "<!-- Thumbnails will be added dynamically using JavaScript -->")
                (button ((id . "prev-btn")
                         (onclick . "changeImage(-1)"))
-                       "<< Previous")
+                       "<<")
                (button ((id . "next-btn")
                         (onclick . "changeImage(1)"))
-                       "Next >>"))
+                       ">>"))
           ,@(cl-loop for script in script-dom
                      collect script))))
 
