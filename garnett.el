@@ -372,6 +372,12 @@ as opposed to \"<script src=\"somescript.js\" />\"."
                                   (width . ,(format "%S" width))
                                   (alt . ,text))))))))
 
+(defun garnett--image-strip-exif (img)
+  "Mogrify (remove EXIF data) of IMG."
+  (unless (file-exists-p img)
+    (error "Can't mogrify non-existing file ~S" img))
+  (message (shell-command-to-string (format garnett-magick-mogrify-format-string img))))
+
 (defun garnett-image-image-export-resize (_plist filename pub-dir)
   "Use imagemagick to resize images for the web."
   (org-publish-attachment _plist filename pub-dir)
@@ -380,7 +386,8 @@ as opposed to \"<script src=\"somescript.js\" />\"."
              (cmd (format garnett-magick-resize-format-string
                           target
                           target)))
-        (message (shell-command-to-string cmd)))
+        (message (shell-command-to-string cmd))
+        (garnett--image-strip-exif target))
     (message "Magick not found; images not resized.")))
 
 (cl-defun garnett-image-html-image-wrapper (path &optional meta (path-fallback '(lambda (meta) "")))
