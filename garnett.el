@@ -144,8 +144,13 @@ a DOM."
   :group 'garnett
   :type 'string)
 
-(defcustom garnett-magick-resize-format-string "magick %s -resize 1024x1024 %s"
+(defcustom garnett-magick-resize-format-string "magick %S -resize 1024x1024 %S"
   "A format string for calling magick to resize publish images."
+  :group 'garnett
+  :type 'string)
+
+(defcustom garnett-magick-mogrify-format-string "magick mogrify -auto-orient -strip %S"
+  "A format string for calling mogrify (ImageMagick) remove EXIF data of an image."
   :group 'garnett
   :type 'string)
 
